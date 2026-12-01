@@ -2,7 +2,15 @@
   {
     "slug": "centfume",
     "name": "centfume",
-    "description": "A modern e-commerce website for a perfume brand, featuring a responsive product catalog, image gallery, and intuitive shopping experience with a clean, premium UI.\n\n**Tech stack:** TypeScript, Next.js, Supabase",
+    "category": "E-commerce / Brand experience",
+    "summary": "A polished online storefront that helps a perfume brand present and sell its collection.",
+    "description": "Centfume is a modern e-commerce experience created for a perfume brand. The storefront brings product discovery, a visual image gallery, and the shopping journey together in one responsive interface.\n\nThe design leans into a clean, premium feel while keeping the product catalog easy to browse across screen sizes. The project is built with TypeScript and Next.js, with Supabase in its technology stack.",
+    "highlights": [
+      "Responsive storefront for a perfume brand",
+      "Product catalog and image gallery",
+      "Premium visual direction and shopping experience"
+    ],
+    "techStack": ["TypeScript", "Next.js", "Supabase"],
     "images": [
       "https://res.cloudinary.com/dmswe8fp/image/upload/v1783791361/portfolio/projects/gepg9xlozzpntd7dmju1.png"
     ],
@@ -11,7 +19,15 @@
   {
     "slug": "personal-portfolio",
     "name": "Personal Portfolio",
-    "description": "This very site — a full-stack portfolio with a custom admin panel, built on Next.js and Supabase.\n\n**Tech stack:** Next.js, TypeScript, Tailwind CSS, Supabase, Cloudinary",
+    "category": "Portfolio / Full-stack web",
+    "summary": "A personal portfolio and custom admin panel for presenting projects, writing, and contact information.",
+    "description": "This portfolio brings a personal introduction, selected projects, blog posts, and contact information together in a single responsive website. A custom admin panel provides a place to manage the portfolio content.\n\nThe site is built with Next.js and TypeScript, uses Supabase as part of its full-stack foundation, and serves project imagery through Cloudinary.",
+    "highlights": [
+      "Custom admin panel for portfolio content",
+      "Dedicated project and blog pages",
+      "Supabase and Cloudinary integrations"
+    ],
+    "techStack": ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Cloudinary"],
     "images": [
       "https://res.cloudinary.com/dmswe8fp/image/upload/v1783816779/portfolio/projects/xmiti493mjicrcbrs7br.png"
     ],
@@ -21,7 +37,15 @@
   {
     "slug": "proshno-online-mcq-exam-system",
     "name": "Proshno: Online MCQ Exam System",
-    "description": "An online MCQ-based examination system that allows students to take exams securely and receive instant results. It features user authentication, timed quizzes, automatic evaluation, and an intuitive interface for a smooth examination experience.\n\n**Tech stack:** React, Tailwind CSS, Firebase",
+    "category": "Education / Web application",
+    "summary": "An online examination experience with authenticated access, timed MCQ quizzes, and automatic results.",
+    "description": "Proshno is an online MCQ-based examination system that lets students take exams and receive results as soon as they finish. Authentication, timed quizzes, and automatic evaluation make up the core exam flow.\n\nThe interface is designed to keep the process clear for students, from starting a quiz through to reviewing its result. The application is built with React, Tailwind CSS, and Firebase.",
+    "highlights": [
+      "Student authentication",
+      "Timed multiple-choice examinations",
+      "Automatic evaluation and instant results"
+    ],
+    "techStack": ["React", "Tailwind CSS", "Firebase"],
     "images": [
       "https://res.cloudinary.com/dmswe8fp/image/upload/v1783841829/portfolio/projects/pxjqeatovvgidxci7n5b.png"
     ],
@@ -29,9 +53,53 @@
     "live": "https://exam.abirabdullah.me/"
   },
   {
+    "slug": "calculator",
+    "name": "Calculator",
+    "category": "Frontend / Utility",
+    "summary": "A lightweight browser-based calculator built with core web technologies and vanilla JavaScript.",
+    "description": "Calculator is a small frontend-only project made with HTML, CSS, and vanilla JavaScript. It keeps the scope focused on a compact calculator interface and the browser-side code that powers it.\n\nThe project is intentionally built without a framework or backend, making it a straightforward example of working with the fundamentals of the web platform.",
+    "highlights": [
+      "Frontend-only implementation",
+      "Vanilla JavaScript",
+      "Built with HTML and CSS"
+    ],
+    "techStack": ["HTML", "CSS", "JavaScript"],
+    "images": [
+      "https://res.cloudinary.com/dmswe8fp/image/upload/v1783844603/portfolio/projects/fgqlkedv0f6gokohqu3k.jpg"
+    ],
+    "github": "https://github.com/abirabdullahs/calculator",
+    "live": "https://abirabdullahs.github.io/calculator/"
+  },
+  {
+    "slug": "to-do-app",
+    "name": "To Do App",
+    "category": "Frontend / Productivity",
+    "summary": "A simple to-do app built as a small, focused project with HTML, CSS, and JavaScript.",
+    "description": "To Do App is a lightweight task-list project built around a simple interface. Its implementation uses HTML and CSS for the page structure and presentation, with JavaScript and SVG included in the stack.\n\nThe project keeps its scope intentionally small, focusing on a direct browser-based experience rather than a larger framework or service architecture.",
+    "highlights": [
+      "Simple task-list experience",
+      "Browser-based frontend project",
+      "HTML, CSS, JavaScript, and SVG"
+    ],
+    "techStack": ["HTML", "CSS", "JavaScript", "SVG"],
+    "images": [
+      "https://res.cloudinary.com/dmswe8fp/image/upload/v1783857130/portfolio/projects/wz9rplaotqcaarybg4d0.jpg"
+    ],
+    "github": "https://github.com/abirabdullahs/to-do",
+    "live": "https://abirabdullahs.github.io/to-do/"
+  },
+  {
     "slug": "ai-project-architect",
     "name": "AI Project Architect",
-    "description": "An AI-powered planning assistant that transforms a simple project idea into a complete development blueprint. It generates project architecture, folder structure, database schema, API design, development roadmap, security recommendations, and deployment guidance to help developers start projects faster and with better planning.\n\n**Tech stack:** Python, Streamlit, LLM, API",
+    "category": "AI / Developer tool",
+    "summary": "An AI planning assistant that turns a project idea into a practical development blueprint.",
+    "description": "AI Project Architect helps developers move from an initial idea to a structured plan. Given a project concept, it can generate a proposed architecture, folder structure, database schema, API design, and a development roadmap.\n\nThe generated blueprint also covers security recommendations and deployment guidance, giving a project a more complete starting point. The application is built with Python and Streamlit and connects to a large language model through an API.",
+    "highlights": [
+      "Architecture and folder-structure planning",
+      "Database schema and API design guidance",
+      "Roadmap, security, and deployment recommendations"
+    ],
+    "techStack": ["Python", "Streamlit", "LLM", "API"],
     "images": [
       "https://res.cloudinary.com/dmswe8fp/image/upload/v1783859612/portfolio/projects/a7ujfk2k0sf636xedzzv.png"
     ],
@@ -41,7 +109,15 @@
   {
     "slug": "ai-code-debugger-using-streamlit-gemini-api",
     "name": "AI Code Debugger using Streamlit & Gemini API",
-    "description": "An AI-powered code debugging web application built using Python, Streamlit, and the Gemini API. Users can upload a screenshot of a programming error and receive AI-generated debugging assistance, choosing between helpful hints or a complete explanation with corrected code.\n\n**Tech stack:** Python, Streamlit, Gemini API",
+    "category": "AI / Developer tool",
+    "summary": "A screenshot-based debugging assistant that uses Gemini to explain programming errors.",
+    "description": "This AI-powered debugging application lets users upload a screenshot of a programming error and request help. It uses the Gemini API to interpret the problem and provide debugging assistance.\n\nUsers can choose between a hint-oriented response and a more complete explanation with corrected code. The app is built with Python and Streamlit, bringing the upload and response flow into a simple web interface.",
+    "highlights": [
+      "Upload a screenshot of a programming error",
+      "AI-generated debugging hints",
+      "Detailed explanations with corrected code"
+    ],
+    "techStack": ["Python", "Streamlit", "Gemini API"],
     "images": [
       "https://res.cloudinary.com/dmswe8fp/image/upload/v1783767191/portfolio/projects/ial3yqxutofbtidlrqc0.png"
     ],
@@ -51,7 +127,15 @@
   {
     "slug": "campasian",
     "name": "Campasian",
-    "description": "A JavaFX desktop app for campus social networking — post, follow, and connect with students across universities. Designed with Shadcn/UI and Linear.app-inspired aesthetics.\n\n**Tech stack:** JavaFX, Java, desktop app, social networking, UI design",
+    "category": "Desktop / Social application",
+    "summary": "A JavaFX campus social app for students to post, follow, and connect across universities.",
+    "description": "Campasian is a desktop social networking app built around campus communities. Students can post, follow others, and connect with people across universities.\n\nThe project uses JavaFX and Java, with a visual direction inspired by Shadcn/UI and Linear.app. Its focus is on bringing a contemporary social experience to a campus-focused desktop application.",
+    "highlights": [
+      "Campus-focused student community",
+      "Posting, following, and cross-university connections",
+      "JavaFX interface with a modern product aesthetic"
+    ],
+    "techStack": ["JavaFX", "Java", "Desktop app", "Social network", "UI design", "Campus app"],
     "images": [
       "https://res.cloudinary.com/dmswe8fp/image/upload/v1783768309/portfolio/projects/y1nugwd8edm7ydvhflgj.png"
     ],
@@ -61,7 +145,15 @@
   {
     "slug": "modern-blog-website",
     "name": "Modern Blog website",
-    "description": "A modern, SEO-friendly blogging platform built with Next.js, TypeScript, Firebase, and Tiptap Editor. It features a secure admin dashboard, rich-text editing, search, comments, likes, responsive design, and optimized performance for a seamless reading experience.\n\n**Tech stack:** React, Next.js, Neon, Drizzle, Tailwind CSS, Prisma ORM",
+    "category": "Publishing / Web application",
+    "summary": "An SEO-friendly publishing platform with rich-text editing and reader interaction features.",
+    "description": "Modern Blog is a responsive blogging platform designed to support both publishing and reading. It includes a secure admin dashboard, a rich-text editor powered by Tiptap, and reader-facing features such as search, comments, and likes.\n\nThe project emphasizes a smooth reading experience alongside an efficient editorial workflow. Its listed stack includes React, Next.js, Neon, Drizzle, Tailwind CSS, and Prisma ORM.",
+    "highlights": [
+      "Secure admin dashboard and rich-text editing",
+      "Search, comments, and likes",
+      "SEO-friendly, responsive reading experience"
+    ],
+    "techStack": ["React", "Next.js", "Neon", "Drizzle", "Tailwind CSS", "Prisma ORM"],
     "images": [
       "https://res.cloudinary.com/dmswe8fp/image/upload/v1784010488/portfolio/projects/fwuyw0gkqerspk56co02.png"
     ],
@@ -71,7 +163,15 @@
   {
     "slug": "cravings",
     "name": "Cravings",
-    "description": "A full-stack food delivery web application designed to provide a seamless online food ordering experience. Users can browse restaurants, explore menus, manage delivery addresses, place orders, and track their purchases. The project features a relational database, secure authentication, and an intuitive user interface.\n\n**Tech stack:** React, Next.js, PostgreSQL, Tailwind CSS",
+    "category": "Food delivery / Full-stack web",
+    "summary": "A full-stack food delivery experience for browsing restaurants, ordering meals, and tracking purchases.",
+    "description": "Cravings is a food delivery web application that supports the customer journey from discovering a restaurant to following an order. Users can browse restaurants and menus, manage delivery addresses, place orders, and track their purchases.\n\nThe application combines secure authentication with a relational database and a clear ordering interface. Its stack includes React, Next.js, PostgreSQL, and Tailwind CSS.",
+    "highlights": [
+      "Restaurant and menu browsing",
+      "Delivery-address and order management",
+      "Order tracking with secure authentication"
+    ],
+    "techStack": ["React", "Next.js", "PostgreSQL", "Tailwind CSS"],
     "images": [
       "https://res.cloudinary.com/dmswe8fp/image/upload/v1783816235/portfolio/projects/ym5f7qzelkekmw1jqejt.png"
     ],
