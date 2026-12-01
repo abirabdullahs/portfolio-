@@ -5,7 +5,7 @@ import { getBlogs } from "@/lib/content";
 export const metadata: Metadata = { title: "Blogs" };
 
 export default function Blogs() {
-  const blogs = getBlogs();
+  const blogs = getBlogs(); 
   return (
     <section className="wrap section page-head">
       <p className="eyebrow">Blogs</p>
