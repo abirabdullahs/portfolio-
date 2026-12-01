@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Contact" };
 export default function Contact() {
   const items = [
     { label: "WhatsApp / Phone", value: site.phoneDisplay, href: `https://wa.me/${site.whatsapp}` },
-    { label: "Email", value: site.email, href: `mailto:${site.email}` },
+    { label: "Email", value: "abirabdullah.dev@gmail.com", href: `mailto:${site.email}` },
     { label: "GitHub", value: "abirabdullahs", href: site.github },
     { label: "LinkedIn", value: "abirabdullah", href: site.linkedin },
   ];

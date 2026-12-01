@@ -1,26 +1,81 @@
 [
   {
-    "slug": "sample-web-app",
-    "name": "Sample Web App",
-    "description": "A **full-stack web application** that does something useful.\n\n## Highlights\n- Clean, responsive UI\n- REST API with authentication\n- Deployed with CI/CD\n\n## Stack\nNext.js, Node.js, PostgreSQL",
-    "images": ["/projects/placeholder-1.svg", "/projects/placeholder-2.svg", "/projects/placeholder-3.svg"],
-    "github": "https://github.com/abirabdullahs",
-    "live": "https://example.com"
+    "slug": "centfume",
+    "name": "centfume",
+    "description": "A modern e-commerce website for a perfume brand, featuring a responsive product catalog, image gallery, and intuitive shopping experience with a clean, premium UI.\n\n**Tech stack:** TypeScript, Next.js, Supabase",
+    "images": [
+      "https://res.cloudinary.com/dmswe8fp/image/upload/v1783791361/portfolio/projects/gepg9xlozzpntd7dmju1.png"
+    ],
+    "live": "https://www.centfume.com"
   },
   {
-    "slug": "ml-experiment",
-    "name": "ML Experiment",
-    "description": "A small **machine learning** project exploring model training and evaluation.\n\n## What I learned\n- Data cleaning and feature work\n- Comparing baselines\n- Reading results honestly",
-    "images": ["/projects/placeholder-2.svg", "/projects/placeholder-3.svg"],
-    "github": "https://github.com/abirabdullahs",
-    "live": ""
+    "slug": "personal-portfolio",
+    "name": "Personal Portfolio",
+    "description": "This very site — a full-stack portfolio with a custom admin panel, built on Next.js and Supabase.\n\n**Tech stack:** Next.js, TypeScript, Tailwind CSS, Supabase, Cloudinary",
+    "images": [
+      "https://res.cloudinary.com/dmswe8fp/image/upload/v1783816779/portfolio/projects/xmiti493mjicrcbrs7br.png"
+    ],
+    "github": "https://github.com/abirabdullahs/personal.abirabdullah",
+    "live": "https://www.abirabdullah.me"
   },
   {
-    "slug": "systems-toy",
-    "name": "Systems Toy",
-    "description": "A tiny project about **computer architecture**, built to understand how things work under the hood.",
-    "images": ["/projects/placeholder-3.svg"],
-    "github": "https://github.com/abirabdullahs",
-    "live": ""
+    "slug": "proshno-online-mcq-exam-system",
+    "name": "Proshno: Online MCQ Exam System",
+    "description": "An online MCQ-based examination system that allows students to take exams securely and receive instant results. It features user authentication, timed quizzes, automatic evaluation, and an intuitive interface for a smooth examination experience.\n\n**Tech stack:** React, Tailwind CSS, Firebase",
+    "images": [
+      "https://res.cloudinary.com/dmswe8fp/image/upload/v1783841829/portfolio/projects/pxjqeatovvgidxci7n5b.png"
+    ],
+    "github": "https://github.com/abirabdullahs/online-exam-management-system",
+    "live": "https://exam.abirabdullah.me/"
+  },
+  {
+    "slug": "ai-project-architect",
+    "name": "AI Project Architect",
+    "description": "An AI-powered planning assistant that transforms a simple project idea into a complete development blueprint. It generates project architecture, folder structure, database schema, API design, development roadmap, security recommendations, and deployment guidance to help developers start projects faster and with better planning.\n\n**Tech stack:** Python, Streamlit, LLM, API",
+    "images": [
+      "https://res.cloudinary.com/dmswe8fp/image/upload/v1783859612/portfolio/projects/a7ujfk2k0sf636xedzzv.png"
+    ],
+    "github": "https://github.com/abirabdullahs/AI-Project-Architect-Planning-Assistant",
+    "live": "https://ai-project-architect-planning-assistant-gkchyrezyckkaxfiusmkjj.streamlit.app"
+  },
+  {
+    "slug": "ai-code-debugger-using-streamlit-gemini-api",
+    "name": "AI Code Debugger using Streamlit & Gemini API",
+    "description": "An AI-powered code debugging web application built using Python, Streamlit, and the Gemini API. Users can upload a screenshot of a programming error and receive AI-generated debugging assistance, choosing between helpful hints or a complete explanation with corrected code.\n\n**Tech stack:** Python, Streamlit, Gemini API",
+    "images": [
+      "https://res.cloudinary.com/dmswe8fp/image/upload/v1783767191/portfolio/projects/ial3yqxutofbtidlrqc0.png"
+    ],
+    "github": "https://github.com/abirabdullahs/Gemini-code-debugger",
+    "live": "https://abirabdullahs-gemini-code-debugger-app-ptkxvb.streamlit.app/"
+  },
+  {
+    "slug": "campasian",
+    "name": "Campasian",
+    "description": "A JavaFX desktop app for campus social networking — post, follow, and connect with students across universities. Designed with Shadcn/UI and Linear.app-inspired aesthetics.\n\n**Tech stack:** JavaFX, Java, desktop app, social networking, UI design",
+    "images": [
+      "https://res.cloudinary.com/dmswe8fp/image/upload/v1783768309/portfolio/projects/y1nugwd8edm7ydvhflgj.png"
+    ],
+    "github": "https://github.com/abirabdullahs/Campasian",
+    "live": "https://github.com/abirabdullahs/Campasian"
+  },
+  {
+    "slug": "modern-blog-website",
+    "name": "Modern Blog website",
+    "description": "A modern, SEO-friendly blogging platform built with Next.js, TypeScript, Firebase, and Tiptap Editor. It features a secure admin dashboard, rich-text editing, search, comments, likes, responsive design, and optimized performance for a seamless reading experience.\n\n**Tech stack:** React, Next.js, Neon, Drizzle, Tailwind CSS, Prisma ORM",
+    "images": [
+      "https://res.cloudinary.com/dmswe8fp/image/upload/v1784010488/portfolio/projects/fwuyw0gkqerspk56co02.png"
+    ],
+    "github": "https://github.com/abirabdullahs/blog-website",
+    "live": "https://blog-website-brown-nu.vercel.app/"
+  },
+  {
+    "slug": "cravings",
+    "name": "Cravings",
+    "description": "A full-stack food delivery web application designed to provide a seamless online food ordering experience. Users can browse restaurants, explore menus, manage delivery addresses, place orders, and track their purchases. The project features a relational database, secure authentication, and an intuitive user interface.\n\n**Tech stack:** React, Next.js, PostgreSQL, Tailwind CSS",
+    "images": [
+      "https://res.cloudinary.com/dmswe8fp/image/upload/v1783816235/portfolio/projects/ym5f7qzelkekmw1jqejt.png"
+    ],
+    "github": "https://github.com/abirabdullahs/Cravings",
+    "live": "https://cravings.abirabdullah.me/"
   }
 ]
