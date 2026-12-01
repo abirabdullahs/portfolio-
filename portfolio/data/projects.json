@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "sample-web-app",
+    "name": "Sample Web App",
+    "description": "A **full-stack web application** that does something useful.\n\n## Highlights\n- Clean, responsive UI\n- REST API with authentication\n- Deployed with CI/CD\n\n## Stack\nNext.js, Node.js, PostgreSQL",
+    "images": ["/projects/placeholder-1.svg", "/projects/placeholder-2.svg", "/projects/placeholder-3.svg"],
+    "github": "https://github.com/abirabdullahs",
+    "live": "https://example.com"
+  },
+  {
+    "slug": "ml-experiment",
+    "name": "ML Experiment",
+    "description": "A small **machine learning** project exploring model training and evaluation.\n\n## What I learned\n- Data cleaning and feature work\n- Comparing baselines\n- Reading results honestly",
+    "images": ["/projects/placeholder-2.svg", "/projects/placeholder-3.svg"],
+    "github": "https://github.com/abirabdullahs",
+    "live": ""
+  },
+  {
+    "slug": "systems-toy",
+    "name": "Systems Toy",
+    "description": "A tiny project about **computer architecture**, built to understand how things work under the hood.",
+    "images": ["/projects/placeholder-3.svg"],
+    "github": "https://github.com/abirabdullahs",
+    "live": ""
+  }
+]
