@@ -13,7 +13,7 @@ export default function Home() {
           <div className="hero-copy">
             <p className="eyebrow"><span className="status-dot" /> Hello, I&apos;m {site.name}</p>
             <h1>Building with<br /><em>curiosity.</em></h1>
-            <p className="lead">{site.role} at BUET. I create useful digital products and explore the systems and ideas that power them.</p>
+            <p className="lead">CSE student, passionate about web development and exploring AI/ML. I enjoy building modern, user-focused applications while continuously learning and experimenting with new technologies.</p>
             <div className="row">
               <Link href="/projects" className="btn btn-accent">Explore selected work <span>↗</span></Link>
               <Link href="/contact" className="text-link">Get in touch <span>↗</span></Link>
