@@ -1,0 +1,163 @@
+<p>While taking an Organic Chemistry class today, an interesting thought came to my mind.</p>
+<p>Students often struggle to memorize dozens of organic conversion reactions. We usually study them one by one, making the chapter feel like a collection of disconnected facts.</p>
+<p>But what if we looked at the entire chapter from a Computer Science perspective?</p>
+<p>That question led me to create an <strong>Organic Chemistry Conversion Map</strong> based on <strong>Graph Theory</strong>.</p>
+<hr>
+<h2>The Inspiration</h2>
+<p>As I was explaining different organic conversions in class, I noticed that every reaction connects one compound to another.</p>
+<p>That immediately reminded me of graphs.</p>
+<p>Instead of seeing reactions individually, I started seeing them as a connected network.</p>
+<p>So after class, I sketched the entire conversion map as a graph.</p>
+<hr>
+<h1>What is a Graph?</h1>
+<p>In Computer Science, a graph consists of two fundamental components:</p>
+<ul>
+<li><strong>Vertices (Nodes)</strong></li>
+<li><strong>Edges</strong></li>
+</ul>
+<p>A graph is simply a collection of nodes connected by edges.</p>
+<p>This concept is widely used in:</p>
+<ul>
+<li>Google Maps</li>
+<li>Social Networks</li>
+<li>Computer Networks</li>
+<li>Recommendation Systems</li>
+<li>Routing Algorithms</li>
+</ul>
+<p>Surprisingly, it can also represent <strong>Organic Chemistry</strong>.</p>
+<hr>
+<h1>Mapping Organic Chemistry to Graph Theory</h1>
+<p>The correspondence is surprisingly natural.</p>
+<table>
+<thead>
+<tr>
+<th>Graph Theory</th>
+<th>Organic Chemistry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vertex (Node)</td>
+<td>Organic Compound</td>
+</tr>
+<tr>
+<td>Edge</td>
+<td>Chemical Reaction</td>
+</tr>
+<tr>
+<td>Edge Label</td>
+<td>Reagent &amp; Conditions</td>
+</tr>
+</tbody>
+</table>
+<p>For example,</p>
+<pre><code class="language-text">Alkane
+   │ X₂ / FeCl₃
+   ▼
+Alkyl Halide
+   │ KOH(aq)
+   ▼
+Alcohol
+   │ [O]
+   ▼
+Aldehyde
+   │ [O]
+   ▼
+Carboxylic Acid
+</code></pre>
+<p>Instead of memorizing individual reactions, we now visualize the chapter as a connected graph.</p>
+<hr>
+<h1>Why is it a Directed Graph?</h1>
+<p>Chemical reactions have direction.</p>
+<p>For example,</p>
+<pre><code class="language-text">Alcohol ──[O]──► Aldehyde
+</code></pre>
+<p>The reverse reaction is different.</p>
+<pre><code class="language-text">Aldehyde ──[H]──► Alcohol
+</code></pre>
+<p>Since each reaction has a specific direction, the entire conversion map becomes a <strong>Directed Graph (Digraph)</strong>.</p>
+<hr>
+<h1>A More Intuitive Way to Think</h1>
+<p>Instead of asking,</p>
+<blockquote>
+<p>&quot;What reaction comes after Alcohol?&quot;</p>
+</blockquote>
+<p>we can ask,</p>
+<blockquote>
+<p>&quot;Which node should I visit next?&quot;</p>
+</blockquote>
+<p>This small shift in perspective transforms memorization into navigation.</p>
+<p>The chapter starts feeling more like exploring a map rather than remembering isolated reactions.</p>
+<hr>
+<h1>Applying Graph Algorithms</h1>
+<p>Once the reaction map is represented as a graph, many well-known graph algorithms become applicable.</p>
+<h2>Breadth First Search (BFS)</h2>
+<p>BFS finds the shortest path in terms of the minimum number of reactions.</p>
+<p>Suppose we want to convert:</p>
+<pre><code class="language-text">Alkane → Carboxylic Acid
+</code></pre>
+<p>BFS can automatically determine the minimum reaction sequence.</p>
+<hr>
+<h2>Depth First Search (DFS)</h2>
+<p>DFS explores every possible conversion pathway.</p>
+<p>This can help students understand alternative synthesis routes instead of relying on only one method.</p>
+<hr>
+<h2>Dijkstra's Algorithm</h2>
+<p>Suppose every reaction is assigned a weight based on:</p>
+<ul>
+<li>Cost</li>
+<li>Yield</li>
+<li>Temperature</li>
+<li>Difficulty</li>
+<li>Time</li>
+</ul>
+<p>Now the problem changes.</p>
+<p>Instead of finding the shortest path, we want the <strong>most efficient</strong> path.</p>
+<p>That is exactly what Dijkstra's Algorithm solves.</p>
+<hr>
+<h1>Why This Perspective Matters</h1>
+<p>Organic Chemistry is often considered one of the most difficult chapters because students memorize reactions independently.</p>
+<p>However, once those reactions are connected into a graph,</p>
+<ul>
+<li>relationships become clearer,</li>
+<li>conversions become easier to remember,</li>
+<li>multiple synthesis routes become visible,</li>
+<li>and problem-solving becomes much more intuitive.</li>
+</ul>
+<p>This is a great example of how concepts from different disciplines can complement one another.</p>
+<p>Graph Theory is not limited to computer science—it can also model chemical transformations beautifully.</p>
+<hr>
+<h1>Beyond a Static Diagram</h1>
+<p>The graph I created today is only a static visualization.</p>
+<p>But I believe it can become something much more powerful.</p>
+<p>Imagine selecting two compounds and instantly seeing:</p>
+<ul>
+<li>the shortest conversion path,</li>
+<li>all possible synthesis routes,</li>
+<li>required reagents,</li>
+<li>reaction conditions,</li>
+<li>and even the optimal synthesis route based on cost or yield.</li>
+</ul>
+<p>Everything powered by graph algorithms.</p>
+<hr>
+<h1>Future Project</h1>
+<p>My next goal is to build an <strong>Interactive Organic Reaction Visualization Project</strong>.</p>
+<p>The project will allow users to:</p>
+<ul>
+<li>Search any starting and target compound.</li>
+<li>Visualize the complete reaction network.</li>
+<li>Find the shortest conversion using <strong>BFS</strong>.</li>
+<li>Explore every possible pathway using <strong>DFS</strong>.</li>
+<li>Find the most efficient synthesis route using <strong>Dijkstra's Algorithm</strong>.</li>
+<li>Display reagents and reaction conditions for every step.</li>
+<li>Make learning Organic Chemistry more interactive and intuitive.</li>
+</ul>
+<p>I believe this project can bridge <strong>Computer Science</strong> and <strong>Chemistry</strong> in a way that helps students learn reactions through visualization rather than memorization.</p>
+<hr>
+<h2>Final Thoughts</h2>
+<p>Sometimes, the best ideas come from the classroom.</p>
+<p>A simple Organic Chemistry lesson turned into a Graph Theory visualization, and now it's evolving into an interactive educational project.</p>
+<p>I'm excited to continue building this idea and see how Graph Theory can make Organic Chemistry easier, more visual, and more enjoyable for students.</p>
+<hr>
+<p><strong>Author:</strong> Abir Abdullah<br>
+<strong>Organization:</strong> Radiance</p>

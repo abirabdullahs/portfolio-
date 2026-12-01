@@ -1,0 +1,49 @@
+<p>Your frontend needs 3 pieces of data.</p>
+<p>User name.</p>
+<p>Latest 3 orders.</p>
+<p>Profile picture.</p>
+<p>Should you make 3 API calls to get them?</p>
+<p>This is where the difference between REST and GraphQL becomes interesting.</p>
+<p>With a typical REST API, you might have separate endpoints like:</p>
+<p>/user</p>
+<p>/orders</p>
+<p>/profile-picture</p>
+<p>So the frontend may need multiple requests to collect everything it needs.</p>
+<p>And there is another problem.</p>
+<p>The response from a REST endpoint is usually predefined.</p>
+<p>You might only need the user's name, but the API could return the name, email, phone number, address, date of birth, and other information as well.</p>
+<p>You asked for one thing, but received much more.</p>
+<p>GraphQL takes a different approach.</p>
+<p>Instead of asking the server for a predefined response, the client tells the server exactly what it needs.</p>
+<p>For example:</p>
+<p>User name</p>
+<p>Latest 3 orders</p>
+<p>Profile picture URL</p>
+<p>The GraphQL server can then fetch those fields from different data sources and return them in a single structured response.</p>
+<p>This is one of the biggest reasons GraphQL is attractive for modern applications.</p>
+<p>But there is an important catch.</p>
+<p>GraphQL is not simply &quot;REST but better.&quot;</p>
+<p>Its flexibility comes with additional complexity.</p>
+<p>If clients can send highly flexible queries, they can also send very expensive queries.</p>
+<p>That means the server may need mechanisms for:</p>
+<p>Query depth limiting</p>
+<p>Query complexity analysis</p>
+<p>Rate limiting</p>
+<p>Authorization</p>
+<p>Caching strategies</p>
+<p>Performance monitoring</p>
+<p>So the real question isn't:</p>
+<p>&quot;REST or GraphQL, which one is better?&quot;</p>
+<p>The better question is:</p>
+<p>&quot;What does my application actually need?&quot;</p>
+<p>REST can be a great choice when you want simple, predictable endpoints, straightforward caching, and a clean CRUD architecture.</p>
+<p>GraphQL becomes especially useful when different clients need different shapes of data, when data comes from multiple sources, or when minimizing unnecessary data transfer is important.</p>
+<p>In simple terms:</p>
+<p>REST says,</p>
+<p>&quot;Which resource do you want?&quot;</p>
+<p>GraphQL says,</p>
+<p>&quot;What data do you need, and in what shape?&quot;</p>
+<p>Neither is universally better.</p>
+<p>Good engineering is not about choosing the trendiest technology.</p>
+<p>It's about choosing the right abstraction for the problem you're actually solving.</p>
+<p>#REST #GraphQL #API #WebDevelopment #SoftwareEngineering #BackendDevelopment #FrontendDevelopment</p>

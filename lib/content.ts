@@ -28,19 +28,21 @@ export type Blog = {
   readingTime: number;
   featuredImage?: string;
   featured: boolean;
-  contentHtml: string;
 };
+export type BlogPost = Blog & { contentHtml: string };
 
 const blogDir = path.join(process.cwd(), "content", "blogs");
-const blogMetadata = blogsData as Omit<Blog, "contentHtml">[];
+const blogMetadata = blogsData as Blog[];
 
 export function getBlogs(): Blog[] {
-  return blogMetadata
-    .map((blog) => ({
-      ...blog,
-      contentHtml: fs.readFileSync(path.join(blogDir, `${blog.slug}.html`), "utf8"),
-    }))
-    .sort((a, b) => b.date.localeCompare(a.date));
+  return [...blogMetadata].sort((a, b) => b.date.localeCompare(a.date));
 }
 
-export const getBlog = (slug: string) => getBlogs().find((b) => b.slug === slug);
+export function getBlog(slug: string): BlogPost | undefined {
+  const blog = blogMetadata.find((item) => item.slug === slug);
+  if (!blog) return undefined;
+  return {
+    ...blog,
+    contentHtml: fs.readFileSync(path.join(blogDir, `${blog.slug}.html`), "utf8"),
+  };
+}

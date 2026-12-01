@@ -1,0 +1,165 @@
+<p>Git is one of the most important tools for every developer. Whether you're working alone or collaborating with a team, understanding a few essential Git commands can make your workflow much smoother.</p>
+<p>In this first part, we'll cover 10 beginner-friendly Git commands that you'll use almost every day.</p>
+<hr>
+<h2>1. Initialize a Git Repository</h2>
+<pre><code class="language-bash">git init
+</code></pre>
+<p>Creates a new Git repository in your current directory.</p>
+<p><strong>When to use:</strong></p>
+<ul>
+<li>Starting a new project</li>
+<li>Converting an existing project into a Git repository</li>
+</ul>
+<hr>
+<h2>2. Check Repository Status</h2>
+<pre><code class="language-bash">git status
+</code></pre>
+<p>Shows the current state of your repository.</p>
+<p>It tells you:</p>
+<ul>
+<li>Modified files</li>
+<li>Untracked files</li>
+<li>Staged files</li>
+<li>Current branch</li>
+</ul>
+<p>This is probably the command you'll use most often.</p>
+<hr>
+<h2>3. Stage a Specific File</h2>
+<pre><code class="language-bash">git add filename
+</code></pre>
+<p>Example:</p>
+<pre><code class="language-bash">git add index.html
+</code></pre>
+<p>Stages a single file so it becomes part of the next commit.</p>
+<hr>
+<h2>4. Stage Everything</h2>
+<pre><code class="language-bash">git add .
+</code></pre>
+<p>Stages all new and modified files in the current directory.</p>
+<p>Use this when you're confident that all your changes are ready to be committed.</p>
+<hr>
+<h2>5. Commit Your Changes</h2>
+<pre><code class="language-bash">git commit -m &quot;Your commit message&quot;
+</code></pre>
+<p>Example:</p>
+<pre><code class="language-bash">git commit -m &quot;Add responsive navbar&quot;
+</code></pre>
+<p>Creates a snapshot of your staged changes.</p>
+<p><strong>Tip:</strong> Write meaningful commit messages so you can understand your project history later.</p>
+<hr>
+<h2>6. View Commit History</h2>
+<pre><code class="language-bash">git log
+</code></pre>
+<p>Displays all commits in chronological order.</p>
+<p>Useful information includes:</p>
+<ul>
+<li>Commit hash</li>
+<li>Author</li>
+<li>Date</li>
+<li>Commit message</li>
+</ul>
+<p>For a shorter version:</p>
+<pre><code class="language-bash">git log --oneline
+</code></pre>
+<hr>
+<h2>7. Clone an Existing Repository</h2>
+<pre><code class="language-bash">git clone &lt;repository-url&gt;
+</code></pre>
+<p>Example:</p>
+<pre><code class="language-bash">git clone https://github.com/username/project.git
+</code></pre>
+<p>Downloads an existing Git repository from GitHub (or another Git server) to your local machine.</p>
+<hr>
+<h2>8. See the Changes</h2>
+<pre><code class="language-bash">git diff
+</code></pre>
+<p>Shows exactly what has changed in your files before committing.</p>
+<p>This helps you review your work and catch mistakes early.</p>
+<hr>
+<h2>9. Check Current Branch</h2>
+<pre><code class="language-bash">git branch
+</code></pre>
+<p>Lists all local branches and highlights the branch you're currently on.</p>
+<p>Example output:</p>
+<pre><code class="language-text">* main
+  feature/navbar
+</code></pre>
+<hr>
+<h2>10. Switch to Another Branch</h2>
+<pre><code class="language-bash">git switch branch-name
+</code></pre>
+<p>Example:</p>
+<pre><code class="language-bash">git switch develop
+</code></pre>
+<p>Moves you from one branch to another.</p>
+<p>If you're using an older version of Git, you can also use:</p>
+<pre><code class="language-bash">git checkout branch-name
+</code></pre>
+<hr>
+<h1>Quick Summary</h1>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git init</code></td>
+<td>Initialize a Git repository</td>
+</tr>
+<tr>
+<td><code>git status</code></td>
+<td>Check repository status</td>
+</tr>
+<tr>
+<td><code>git add file</code></td>
+<td>Stage a specific file</td>
+</tr>
+<tr>
+<td><code>git add .</code></td>
+<td>Stage all changes</td>
+</tr>
+<tr>
+<td><code>git commit -m</code></td>
+<td>Save changes as a commit</td>
+</tr>
+<tr>
+<td><code>git log</code></td>
+<td>View commit history</td>
+</tr>
+<tr>
+<td><code>git clone</code></td>
+<td>Copy an existing repository</td>
+</tr>
+<tr>
+<td><code>git diff</code></td>
+<td>View file changes</td>
+</tr>
+<tr>
+<td><code>git branch</code></td>
+<td>List branches</td>
+</tr>
+<tr>
+<td><code>git switch</code></td>
+<td>Switch branches</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>What's Next?</h2>
+<p>In <strong>Part 02</strong>, we'll cover more practical Git commands like:</p>
+<ul>
+<li><code>git remote</code></li>
+<li><code>git push</code></li>
+<li><code>git pull</code></li>
+<li><code>git fetch</code></li>
+<li><code>git merge</code></li>
+<li><code>git rebase</code></li>
+<li><code>git stash</code></li>
+<li><code>git reset</code></li>
+<li><code>git restore</code></li>
+<li><code>git cherry-pick</code></li>
+</ul>
+<p>Stay tuned!</p>

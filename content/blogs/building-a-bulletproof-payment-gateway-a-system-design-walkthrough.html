@@ -1,0 +1,59 @@
+<p>Payment systems look deceptively simple on the surface,  a user pays, your server talks to a processor like Stripe, and money changes hands. But underneath that simplicity hides a minefield of edge cases: duplicate charges, lost audit trails, and events that arrive late or out of order. This post walks through how a naive payment flow evolves, step by step, into a system that's actually production-grade.</p>
+<h2><strong>V0:  The Naive Setup</strong></h2>
+<p>The starting point is about as basic as it gets:</p>
+<ol>
+<li>The user sends a payment request to your server.</li>
+<li>Your server calls Stripe (or any processor).</li>
+<li>Stripe charges the card and responds.</li>
+<li>Your server relays the result back to the user.</li>
+</ol>
+<p>It works, until the network doesn't cooperate.</p>
+<h2>The Problem: Duplicate Charges</h2>
+<p>Imagine the request to Stripe goes out, the charge succeeds, but the response back to your server times out because of a flaky connection. From the user's perspective, nothing happened, so they hit &quot;pay&quot; again. Your server, none the wiser, fires a second charge request. Stripe dutifully charges the card a second time.</p>
+<p>The result: a duplicate transaction, a confused customer, and a support ticket you didn't need. The root issue isn't Stripe, it's that your system has no way to recognize &quot;I've already seen this exact payment attempt.&quot;</p>
+<h2>V2: Idempotency Keys</h2>
+<p>The fix is to make every payment attempt uniquely identifiable. The client generates a random key (typically a UUID) for each attempt and sends it along with the request.</p>
+<p>On the server side:</p>
+<ul>
+<li>Before doing anything else, store that key in a database row.</li>
+<li>If the same key ever shows up again, don't re-charge,  just return whatever result you stored the first time.</li>
+</ul>
+<p>This turns &quot;retry&quot; from a dangerous action into a safe, idempotent one. Retrying a network failure no longer risks a double charge, because the server recognizes the key it's already processed.</p>
+<h2>The Next Problem: One Row Isn't Enough</h2>
+<p>Idempotency keys solve duplicate charges, but a new issue creeps in once you look at how a payment actually behaves over time. A payment isn't a single event,  it has a lifecycle: authorized, then captured, possibly refunded, and possibly disputed months later.</p>
+<p>If your database design is a single row that you keep overwriting with the latest status, you're silently destroying history every time you update it. The moment a regulator, auditor, or finance teammate asks &quot;what actually happened to this payment?&quot;, you have nothing but the current snapshot : no trail of how it got there.</p>
+<h2>V3: The Immutable Ledger</h2>
+<p>The solution is to stop treating payment status as a value you overwrite, and start treating it as a sequence of events you append to. Every state change : initiated, authorized, captured, refunded - becomes its own row in an append-only table, each with its own timestamp.</p>
+<p>Two things fall out of this naturally:</p>
+<ul>
+<li><strong>A full audit trail.</strong> Nothing is ever lost; every transition is preserved permanently.</li>
+<li><strong>Resilience to out-of-order events.</strong> If Stripe's events arrive in the wrong sequence, your system doesn't need to panic or guess. The current state of a payment is derived by reconstructing the full timeline, not by trusting whichever update happened to arrive last.</li>
+</ul>
+<h2>Payments Are Asynchronous</h2>
+<p>There's still a structural problem: payments don't complete instantly. You send a charge request and get back a &quot;pending&quot; status. The actual authorization might land 10 seconds later. The capture might not happen until the next business day. A refund could be initiated weeks after that.</p>
+<p>Your server can't just sit there holding the connection open, waiting for all of this to resolve. Payment processing is inherently asynchronous, and the architecture needs to reflect that.</p>
+<h2>V4: Webhooks</h2>
+<p>This is where webhooks come in. Instead of your server polling or waiting, Stripe pushes updates to you as they happen,  a <code>POST /webhook</code> call every time a payment's status changes.</p>
+<p>But you can't blindly trust an incoming webhook. Before acting on it, the server needs to:</p>
+<ol>
+<li><strong>Verify the signature</strong> : confirm the event genuinely came from Stripe and wasn't spoofed.</li>
+<li><strong>Check the event ID</strong> : make sure this specific event hasn't already been processed, since webhook delivery isn't guaranteed to be exactly-once.</li>
+</ol>
+<p>Only after both checks pass does the event get appended as a new row in the ledger.</p>
+<h2>Putting It All Together: The Final Architecture</h2>
+<p>Stitching all of these pieces together gives you a system with a few key properties:</p>
+<ul>
+<li>Every payment request from the client carries an idempotency key.</li>
+<li>The server writes an <em>intent</em> to the ledger before it ever calls the payment processor.</li>
+<li>Webhook events stream in over minutes, hours, or weeks, each one appending a new row to the same append-only ledger.</li>
+<li>The <strong>status of a payment is never stored directly</strong>,  it's always derived by reconstructing the full event timeline.</li>
+</ul>
+<p>That last point is really the heart of the design. Instead of asking &quot;what is this payment's status field set to right now?&quot;, the system asks &quot;given everything that has happened to this payment, what state does that history imply?&quot; That shift,  from mutable state to an immutable, replayable log of events,  is what makes the system trustworthy enough to handle real money.</p>
+<h2>Key Takeaways</h2>
+<ul>
+<li><strong>Idempotency keys</strong> turn retries from dangerous into safe.</li>
+<li><strong>Append-only ledgers</strong> preserve history instead of destroying it on every update.</li>
+<li><strong>Deriving state from events</strong>, rather than storing state directly, makes the system resilient to out-of-order and duplicate data.</li>
+<li><strong>Webhook verification</strong> (signature + event ID) is non-negotiable before trusting any external event.</li>
+</ul>
+<p>Payment systems don't need to be complicated to start,  but they do need to be designed with failure in mind from day one. Networks time out, events arrive out of order, and money is on the line. Building for that reality, rather than the happy path, is what separates a toy implementation from a bulletproof one.</p>

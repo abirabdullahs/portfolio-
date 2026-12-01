@@ -1,0 +1,52 @@
+<p>HTTP status codes tell you the result of an API request. Instead of memorizing every code, understanding the meaning behind each category makes debugging much easier.</p>
+<hr>
+<h2>2xx — Success</h2>
+<p>The request was completed successfully.</p>
+<p>CodeMeaningDescription<strong>200</strong>OKThe request completed successfully.<strong>201</strong>CreatedA new resource was created successfully.<strong>204</strong>No ContentThe request succeeded, but there is no content to return.</p>
+<h3>Quick Tip</h3>
+<p>If you receive a <strong>2xx</strong> response, your API request is working correctly.</p>
+<hr>
+<h2>3xx — Redirection</h2>
+<p>The requested resource has moved or cached content should be used.</p>
+<p>CodeMeaningDescription<strong>301</strong>Moved PermanentlyThe resource has permanently moved to a new URL.<strong>302</strong>FoundThe resource is temporarily available at another location.<strong>304</strong>Not ModifiedUse the cached version of the resource.</p>
+<h3>Quick Tip</h3>
+<p>Check your endpoint URL and cache settings when dealing with <strong>3xx</strong> responses.</p>
+<hr>
+<h2>4xx — Client Errors</h2>
+<p>These errors indicate an issue with the request sent by the client.</p>
+<p>CodeMeaningDescription<strong>400</strong>Bad RequestThe request contains invalid data or parameters.<strong>401</strong>UnauthorizedAuthentication is missing or invalid.<strong>403</strong>ForbiddenAuthentication succeeded, but permission is denied.<strong>404</strong>Not FoundThe requested endpoint or resource does not exist.<strong>409</strong>ConflictThe request conflicts with the current resource state.<strong>422</strong>Unprocessable EntityValidation failed for the submitted data.<strong>429</strong>Too Many RequestsThe rate limit has been exceeded.</p>
+<h3>Quick Tip</h3>
+<p>For <strong>4xx</strong> errors, verify:</p>
+<ul>
+<li>Request body</li>
+<li>Query parameters</li>
+<li>Authentication credentials</li>
+<li>User permissions</li>
+<li>Endpoint URL</li>
+</ul>
+<hr>
+<h2>5xx — Server Errors</h2>
+<p>These errors indicate that the server failed to process a valid request.</p>
+<p>CodeMeaningDescription<strong>500</strong>Internal Server ErrorAn unexpected server error occurred.<strong>502</strong>Bad GatewayAn upstream server returned an invalid response.<strong>503</strong>Service UnavailableThe server is overloaded or under maintenance.<strong>504</strong>Gateway TimeoutAn upstream server took too long to respond.</p>
+<h3>Quick Tip</h3>
+<p>When encountering <strong>5xx</strong> errors:</p>
+<ul>
+<li>Review server logs</li>
+<li>Check upstream services</li>
+<li>Verify server health</li>
+<li>Retry the request if appropriate</li>
+</ul>
+<hr>
+<h2>3-Second Debug Guide</h2>
+<p>StatusWhat to Check<strong>2xx</strong>The request completed successfully.<strong>3xx</strong>Verify redirects and caching.<strong>4xx</strong>Review request data, authentication, and parameters.<strong>5xx</strong>Investigate server logs and infrastructure.</p>
+<hr>
+<h2>Summary</h2>
+<ul>
+<li><strong>2xx</strong> — Success</li>
+<li><strong>3xx</strong> — Redirection</li>
+<li><strong>4xx</strong> — Client Error</li>
+<li><strong>5xx</strong> — Server Error</li>
+</ul>
+<hr>
+<h2>Conclusion</h2>
+<p>Understanding HTTP status codes is an essential skill for anyone working with APIs. Whether you're a frontend developer, backend engineer, or QA tester, these response codes help you quickly identify where a problem originates. By learning the common status codes and their meanings, you'll spend less time debugging and more time building reliable applications.</p>

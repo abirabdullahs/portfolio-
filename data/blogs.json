@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "graphql-rest-api-problem",
+    "title": "GraphQL + Rest Api Problem.",
+    "date": "2026-09-11",
+    "summary": "GraphQL becomes especially useful when different clients need different shapes of data, when data comes from multiple sources, or when minimizing unnecessary data transfer is important.",
+    "category": "Tech",
+    "readingTime": 5,
+    "featuredImage": "https://res.cloudinary.com/dmswe8fp/image/upload/f_auto,q_auto/v1789133397/portfolio/blogs/dkqyqwalgejrao7fuba2.png",
+    "featured": false
+  },
+  {
+    "slug": "next-js-postgresql-without-orm-backend-workflow",
+    "title": "Next.js + PostgreSQL (Without ORM) Backend Workflow",
+    "date": "2026-07-29",
+    "summary": "This document explains the complete request flow from the database connection to the API route.",
+    "category": "Tech",
+    "readingTime": 5,
+    "featuredImage": "https://res.cloudinary.com/dmswe8fp/image/upload/f_auto,q_auto/v1785306363/portfolio/blogs/tws73qyczvolbnnoll3c.png",
+    "featured": false
+  },
+  {
+    "slug": "bangladesh-in-anthropic-s-official-report-how-are-we-actually-using-ai",
+    "title": "Bangladesh in Anthropic's Official Report: How Are We Actually Using AI?",
+    "date": "2026-07-21",
+    "summary": "Anthropic recently published an official report based on global Claude AI usage. I spent some time analyzing Bangladesh's data, and a few interesting insights stood out.",
+    "category": "Tech",
+    "readingTime": 5,
+    "featuredImage": "https://res.cloudinary.com/dmswe8fp/image/upload/f_auto,q_auto/v1784644721/portfolio/blogs/myklwcvvzclrteywozvx.jpg",
+    "featured": false
+  },
+  {
+    "slug": "building-a-bulletproof-payment-gateway-a-system-design-walkthrough",
+    "title": "Building a Bulletproof Payment Gateway: A System Design Walkthrough",
+    "date": "2026-07-20",
+    "summary": "Payment systems look deceptively simple on the surface,  a user pays, your server talks to a processor like Stripe, and money changes hands. But underneath that simplicity hides a minefield of edge cases: duplicate charges, lost audit trails, and events that arrive late or out of order. This post walks through how a naive payment flow evolves, step by step, into a system that's actually production-grade.",
+    "category": "Tech",
+    "readingTime": 5,
+    "featuredImage": "https://res.cloudinary.com/dmswe8fp/image/upload/f_auto,q_auto/v1784589887/portfolio/blogs/dzdw8e16r9agqqndbq7n.png",
+    "featured": false
+  },
+  {
+    "slug": "api-status-codes-cheat-sheet-what-they-really-mean",
+    "title": "API Status Codes Cheat Sheet: What They Really Mean",
+    "date": "2026-07-18",
+    "summary": "A clean and beginner-friendly guide to the most common HTTP API status codes. Learn what each response code means, when it occurs, and how to debug API requests more efficiently.",
+    "category": "Tech",
+    "readingTime": 5,
+    "featuredImage": "https://res.cloudinary.com/dmswe8fp/image/upload/v1784348188/portfolio/blogs/vinsomjxo3o2olbaomjn.png",
+    "featured": false
+  },
+  {
+    "slug": "from-organic-chemistry-to-graph-theory-a-different-way-to-visualize-chemical-reactions",
+    "title": "From Organic Chemistry to Graph Theory: A Different Way to Visualize Chemical Reactions",
+    "date": "2026-07-14",
+    "summary": "I plan to build an interactive Organic Reaction Visualization Project, where students can select any two compounds and instantly see the shortest conversion path, required reagents, alternative routes, and the underlying graph algorithms in action.",
+    "category": "chemistry",
+    "readingTime": 5,
+    "featuredImage": "https://res.cloudinary.com/dmswe8fp/image/upload/v1784032737/portfolio/blogs/dezqlc8tbu5jnwnh4eee.png",
+    "featured": false
+  },
+  {
+    "slug": "git-essentials-10-git-commands-every-beginner-should-know-part-01",
+    "title": "Git Essentials: 10 Git Commands Every Beginner Should Know (Part 01)",
+    "date": "2026-07-12",
+    "summary": "A beginner-friendly introduction to the Git commands you'll use most often. This article covers 10 essential commands with simple explanations and practical examples to help you build a solid Git workflow. Perfect if you're just getting started with version control.",
+    "category": "Tech",
+    "readingTime": 5,
+    "featuredImage": "https://res.cloudinary.com/dmswe8fp/image/upload/v1783833896/portfolio/blogs/a9wbzfdlm5ayqznrnwva.png",
+    "featured": false
+  },
+  {
+    "slug": "origins-of-knowledge-surah-al-alaq-the-idea-of-reading",
+    "title": "Origins of Knowledge: Surah Al-Alaq & the Idea of Reading (اقْرَأْ)",
+    "date": "2026-07-11",
+    "summary": "Where Quranic Revelation Meets Modern AI & Computer Science",
+    "category": "Quranic science",
+    "readingTime": 5,
+    "featuredImage": "https://res.cloudinary.com/dmswe8fp/image/upload/v1783832563/portfolio/blogs/zfgelwusguv4ziaxomgm.png",
+    "featured": false
+  }
+]

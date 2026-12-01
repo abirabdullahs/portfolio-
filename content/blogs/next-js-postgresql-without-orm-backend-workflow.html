@@ -1,0 +1,372 @@
+<p>When building backend APIs with Next.js, many people write all the logic inside a single <code>route.ts</code> file - database connection, SQL query, business logic, all together. This doesn't seem like a problem while the project is small, but it becomes hard to maintain as it grows. Below is a clean, layered backend architecture using raw PostgreSQL (without an ORM), shown step by step - what each file does, why each piece of code is written, all with detailed explanation, so that anyone reading this can easily build new APIs in their own Next.js backend.</p>
+<h2>Required Packages</h2>
+<p>To set up this architecture, first install a few packages:</p>
+<pre><code class="language-bash">npm install pg bcryptjs jsonwebtoken
+npm install -D @types/pg @types/bcryptjs @types/jsonwebtoken
+</code></pre>
+<ul>
+<li><code>pg</code> - for connecting to PostgreSQL and running queries</li>
+<li><code>bcryptjs</code> - for hashing and comparing passwords</li>
+<li><code>jsonwebtoken</code> - for creating a JWT token after successful login</li>
+<li><code>@types/...</code> packages are only for TypeScript type support, as dev dependencies</li>
+</ul>
+<h2>Environment Variables</h2>
+<pre><code>DB_HOST=localhost
+DB_PORT=5432
+DB_USER=postgres
+DB_PASSWORD=your_password
+DB_NAME=your_database
+JWT_SECRET=a_long_random_secret_key
+</code></pre>
+<p>This information should never be hardcoded directly in the code. It should be kept in a <code>.env.local</code> file and read via <code>process.env</code>, and this file should be kept in <code>.gitignore</code> so it never accidentally gets pushed to GitHub.</p>
+<h2>Project Structure</h2>
+<pre><code>project/
+│
+├── app/
+│   └── api/
+│       └── auth/
+│           └── login/
+│               └── route.ts
+│
+├── lib/
+│   └── db.ts
+│
+├── queries/
+│   └── auth.sql.ts
+│
+├── repositories/
+│   └── auth.repository.ts
+│
+├── services/
+│   └── auth.service.ts
+│
+├── types/
+│   └── auth.ts
+│
+└── utils/
+    └── password.ts
+</code></pre>
+<p>All imports use <code>@/</code> for the path, which is configured as a path alias in Next.js's default <code>tsconfig.json</code> - for example, <code>@/lib/db</code> means the <code>lib/db.ts</code> file from the project root.</p>
+<h2>Request Flow</h2>
+<p>The path a request takes from the client to the database:</p>
+<pre><code>Frontend
+    │
+    ▼
+Route
+    │
+    ▼
+Service
+    │
+    ▼
+Repository
+    │
+    ▼
+SQL Query
+    │
+    ▼
+Database
+</code></pre>
+<p>The response follows the exact same path back in reverse:</p>
+<pre><code>Database
+    │
+    ▼
+Repository
+    │
+    ▼
+Service
+    │
+    ▼
+Route
+    │
+    ▼
+Frontend
+</code></pre>
+<p>Each layer has exactly one job - do its own responsibility, and not touch another layer's job. For example, the repository never writes business logic, and the route never writes SQL directly. Now let's look at each file separately.</p>
+<h2>File by File Detailed Explanation</h2>
+<h3>1. <code>lib/db.ts</code> - Database Connection</h3>
+<p><strong>Responsibility:</strong> Create a PostgreSQL connection pool and reuse that same pool throughout the whole app.</p>
+<pre><code class="language-ts">import { Pool } from &quot;pg&quot;;
+
+const db = new Pool({
+  host: process.env.DB_HOST,
+  port: Number(process.env.DB_PORT) || 5432,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+  max: 10,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 5000,
+});
+
+db.on(&quot;error&quot;, (err) =&gt; {
+  console.error(&quot;Unexpected PostgreSQL pool error:&quot;, err);
+});
+
+export default db;
+</code></pre>
+<p><strong>Code explanation:</strong></p>
+<ul>
+<li><code>new Pool({...})</code> - Instead of creating a new connection for every request, a &quot;pool&quot; of connections is kept. When a request comes in, a free connection is borrowed from the pool, and after the work is done, it goes back to the pool.</li>
+<li><code>max: 10</code> - determines the maximum number of connections the pool can hold at once. If more requests come in at the same time, the rest wait.</li>
+<li><code>idleTimeoutMillis</code> - if a connection sits idle for 30 seconds, it gets closed.</li>
+<li><code>connectionTimeoutMillis</code> - if creating a new connection takes more than 5 seconds, it throws an error.</li>
+<li><code>db.on(&quot;error&quot;, ...)</code> - if an unexpected error occurs on any idle connection in the pool (for example, if the database suddenly goes down), this handles the error so it doesn't crash the whole server.</li>
+<li><code>export default db</code> - this single <code>Pool</code> instance will be imported and used by all repository files.</li>
+</ul>
+<p>This file <strong>only creates the connection, no query is written here.</strong></p>
+<h3>2. <code>types/auth.ts</code> - Type Definitions</h3>
+<p>This file existed in the original project structure, but what would be inside it wasn't shown separately - it's shown here in full.</p>
+<p><strong>Responsibility:</strong> Define the TypeScript type/interface for the data shapes used throughout the auth flow.</p>
+<pre><code class="language-ts">export interface User {
+  id: number;
+  name: string;
+  email: string;
+  password: string;
+  role: string;
+  created_at: Date;
+}
+
+export interface LoginRequestBody {
+  email: string;
+  password: string;
+}
+
+export interface LoginResponse {
+  success: boolean;
+  message: string;
+  token?: string;
+  user?: Omit&lt;User, &quot;password&quot;&gt;;
+}
+</code></pre>
+<p><strong>Code explanation:</strong></p>
+<ul>
+<li><code>User</code> - the blueprint for exactly what a row in the database's <code>Users</code> table looks like. The repository layer uses this type.</li>
+<li><code>LoginRequestBody</code> - the definition of which fields should come in the request body from the client.</li>
+<li><code>LoginResponse</code> - the definition of exactly what shape of response is sent to the client from the route. <code>Omit&lt;User, &quot;password&quot;&gt;</code> is used so that the <code>password</code> field never accidentally gets sent to the client - TypeScript catches this mistake at compile time itself.</li>
+</ul>
+<p>This file doesn't execute any logic, it just helps keep all the other files type-safe.</p>
+<h3>3. <code>utils/password.ts</code> - Password Hashing Utility</h3>
+<p>This file was also in the project structure but wasn't explained before.</p>
+<p><strong>Responsibility:</strong> Hash passwords and compare against the hash during login. Plain text passwords are never kept in the database.</p>
+<pre><code class="language-ts">import bcrypt from &quot;bcryptjs&quot;;
+
+const SALT_ROUNDS = 10;
+
+export async function hashPassword(plainPassword: string): Promise&lt;string&gt; {
+  return await bcrypt.hash(plainPassword, SALT_ROUNDS);
+}
+
+export async function comparePassword(
+  plainPassword: string,
+  hashedPassword: string
+): Promise&lt;boolean&gt; {
+  return await bcrypt.compare(plainPassword, hashedPassword);
+}
+</code></pre>
+<p><strong>Code explanation:</strong></p>
+<ul>
+<li><code>hashPassword</code> - used during registration to hash the plain password the user provided before saving it to the database. <code>SALT_ROUNDS = 10</code> means a cost factor of 10 is used while hashing (internally iterates 2^10 times) - the higher the number, the stronger the hash, but the more compute time it takes.</li>
+<li><code>comparePassword</code> - during login, the password the user typed can't be directly string-matched against the database's hash, because the hash is one-way and can't be decrypted. So <code>bcrypt.compare()</code> internally hashes again and compares the two.</li>
+<li>Both functions are <code>async</code>, because bcrypt's hashing operation is CPU-heavy, so it's promise-based to keep it non-blocking.</li>
+</ul>
+<p>These two functions will be called from <code>services/auth.service.ts</code> - the route or repository should never work with the password directly.</p>
+<h3>4. <code>queries/auth.sql.ts</code> - SQL Queries</h3>
+<p><strong>Responsibility:</strong> Only hold raw SQL strings, no business logic goes here.</p>
+<pre><code class="language-ts">export const FIND_USER_BY_EMAIL = `
+SELECT *
+FROM Users
+WHERE email = $1;
+`;
+
+export const CREATE_USER = `
+INSERT INTO Users (name, email, password, role)
+VALUES ($1, $2, $3, $4)
+RETURNING id, name, email, role, created_at;
+`;
+</code></pre>
+<p><strong>Code explanation:</strong></p>
+<ul>
+<li><code>$1</code>, <code>$2</code>, <code>$3</code>, <code>$4</code> - positional placeholders. The actual values are never directly concatenated inside the string (for example, <code>WHERE email = '${email}'</code> - writing it this way carries the risk of SQL injection). Instead, the query and values are sent separately to the <code>pg</code> library, and <code>pg</code> binds them safely.</li>
+<li><code>RETURNING id, name, email, role, created_at</code> - to get the data of the newly inserted row back immediately after inserting a new user, excluding the password.</li>
+</ul>
+<p>This file has no <code>function</code>, no <code>try/catch</code> - just plain SQL strings, exported as constants.</p>
+<h3>5. <code>repositories/auth.repository.ts</code> - Repository Layer</h3>
+<p><strong>Responsibility:</strong> Execute SQL queries, communicate directly with PostgreSQL, return raw results.</p>
+<pre><code class="language-ts">import db from &quot;@/lib/db&quot;;
+import { FIND_USER_BY_EMAIL, CREATE_USER } from &quot;@/queries/auth.sql&quot;;
+import { User } from &quot;@/types/auth&quot;;
+
+export async function findUserByEmail(
+  email: string
+): Promise&lt;User | undefined&gt; {
+  const result = await db.query(FIND_USER_BY_EMAIL, [email]);
+  return result.rows[0];
+}
+
+export async function createUser(
+  name: string,
+  email: string,
+  hashedPassword: string,
+  role: string = &quot;user&quot;
+): Promise&lt;User&gt; {
+  const result = await db.query(CREATE_USER, [
+    name,
+    email,
+    hashedPassword,
+    role,
+  ]);
+  return result.rows[0];
+}
+</code></pre>
+<p><strong>Code explanation:</strong></p>
+<ul>
+<li><code>db.query(SQL, [values])</code> - runs the query using the previously imported <code>db</code> pool, the <code>[email]</code> array goes in place of <code>$1</code>.</li>
+<li><code>result.rows[0]</code> - PostgreSQL always returns results in an array called <code>rows</code>, so when looking for a single user, the first row is taken. If the user isn't found, this will be <code>undefined</code>, so the return type is written as <code>User | undefined</code>.</li>
+<li>This file has <strong>no validation, no password check, no if/else business rule</strong> - only going to the database, running the query, and returning whatever was found.</li>
+</ul>
+<p>The repository can be thought of as a &quot;waiter&quot; - it brings the food (data) from the kitchen (database), but doesn't make decisions about the cooking (business logic).</p>
+<h3>6. <code>services/auth.service.ts</code> - Service Layer (Business Logic)</h3>
+<p>In the original document, only a simple wrapper function (<code>findAccount</code>) was shown for this layer, and it was said that email validation, password verification, JWT generation, and so on would be added here later. Below is the <code>loginUser()</code> function shown with that full logic:</p>
+<p><strong>Responsibility:</strong> All business logic lives here - validation, password verification, JWT creation. This layer is the core of the whole architecture.</p>
+<pre><code class="language-ts">import jwt from &quot;jsonwebtoken&quot;;
+import { findUserByEmail } from &quot;@/repositories/auth.repository&quot;;
+import { comparePassword } from &quot;@/utils/password&quot;;
+import { LoginResponse } from &quot;@/types/auth&quot;;
+
+const JWT_SECRET = process.env.JWT_SECRET as string;
+
+export async function loginUser(
+  email: string,
+  password: string
+): Promise&lt;LoginResponse&gt; {
+  if (!email || !password) {
+    return { success: false, message: &quot;Email and password are required&quot; };
+  }
+
+  const user = await findUserByEmail(email);
+
+  if (!user) {
+    return { success: false, message: &quot;No account found with this email&quot; };
+  }
+
+  const isPasswordValid = await comparePassword(password, user.password);
+
+  if (!isPasswordValid) {
+    return { success: false, message: &quot;Password is incorrect&quot; };
+  }
+
+  const token = jwt.sign(
+    { userId: user.id, role: user.role },
+    JWT_SECRET,
+    { expiresIn: &quot;7d&quot; }
+  );
+
+  const { password: _password, ...safeUser } = user;
+
+  return {
+    success: true,
+    message: &quot;Login successful&quot;,
+    token,
+    user: safeUser,
+  };
+}
+</code></pre>
+<p><strong>Code explanation, step by step:</strong></p>
+<ol>
+<li><strong>Validation</strong> - if <code>email</code> or <code>password</code> is empty, it's blocked right away, no need to even go to the database.</li>
+<li><strong>Finding the user</strong> - <code>findUserByEmail()</code> is called to get the user from the repository. The service calls the repository, it never writes SQL itself.</li>
+<li><strong>If user not found</strong> - it's returned immediately. In production, if desired, it's better to use the same generic message (&quot;wrong email or password&quot;) for both &quot;user not found&quot; and &quot;wrong password&quot; cases, so that no outsider can tell whether a given email even exists.</li>
+<li><strong>Password verification</strong> - <code>comparePassword()</code> matches the password the user gave against the hash in the database. It's never compared directly like <code>user.password === password</code>.</li>
+<li><strong>JWT creation</strong> - if the password is correct, <code>jwt.sign()</code> creates the token. The payload holds <code>userId</code> and <code>role</code>, and <code>expiresIn: &quot;7d&quot;</code> means the token becomes invalid on its own after 7 days.</li>
+<li><strong>Removing the password</strong> - the line <code>const { password: _password, ...safeUser } = user;</code> uses destructuring to separate out the <code>password</code> field and keep all other fields in <code>safeUser</code>, so the hashed password is never accidentally sent to the client.</li>
+</ol>
+<p>More checks can be added here if desired - for example, checking <code>user.is_active</code> to block a suspended account, or having different behavior depending on <code>role</code>. This file calls both the repository and utils, but never calls <code>db.query()</code> directly itself, and doesn't import <code>bcrypt</code> directly either - it always works through the layer below it.</p>
+<h3>7. <code>app/api/auth/login/route.ts</code> - API Route</h3>
+<p><strong>Responsibility:</strong> Receive the HTTP request, parse the body, call the service, send back the response.</p>
+<pre><code class="language-ts">import { NextRequest, NextResponse } from &quot;next/server&quot;;
+import { loginUser } from &quot;@/services/auth.service&quot;;
+
+export async function POST(request: NextRequest) {
+  try {
+    const body = await request.json();
+    const { email, password } = body;
+
+    const result = await loginUser(email, password);
+
+    if (!result.success) {
+      return NextResponse.json(result, { status: 401 });
+    }
+
+    return NextResponse.json(result, { status: 200 });
+  } catch (error) {
+    console.error(&quot;Login route error:&quot;, error);
+    return NextResponse.json(
+      { success: false, message: &quot;Something went wrong on the server&quot; },
+      { status: 500 }
+    );
+  }
+}
+</code></pre>
+<p><strong>Code explanation:</strong></p>
+<ul>
+<li><code>export async function POST(...)</code> - in Next.js App Router, the function name matches the HTTP method (<code>POST</code>, <code>GET</code>, <code>PUT</code>, <code>DELETE</code>). When a POST request comes to <code>/api/auth/login</code>, this function is the one that runs.</li>
+<li><code>request.json()</code> - extracts the JSON data from the request body.</li>
+<li><code>loginUser(email, password)</code> - the service is called for all the logic, the route itself doesn't write any validation, hashing, or JWT logic.</li>
+<li>The status code is set based on <code>result.success</code> - <code>200</code> on success, <code>401</code> if the credentials are wrong.</li>
+<li><code>try/catch</code> - if any unexpected error happens in the service or repository (for example, database connection down), instead of showing the client the raw error, a clean <code>500</code> response is given.</li>
+</ul>
+<p>This file has <strong>no SQL, no database connection, no password hashing, no JWT generation</strong> - it only handles the HTTP request/response.</p>
+<h2>Complete Flow - How a Real Login Request Runs</h2>
+<pre><code>Client
+  │  POST /api/auth/login  { email, password }
+  ▼
+route.ts
+  │  body is extracted using request.json()
+  ▼
+loginUser()  -&gt;  services/auth.service.ts
+  │  email/password validation
+  ▼
+findUserByEmail()  -&gt;  repositories/auth.repository.ts
+  │  db.query(FIND_USER_BY_EMAIL, [email])
+  ▼
+PostgreSQL
+  │  row is looked up from the Users table
+  ▼
+result.rows[0]  -&gt;  user object returned from repository
+  │
+  ▼
+comparePassword()  -&gt;  utils/password.ts
+  │  password matched against the hash
+  ▼
+jwt.sign()  -&gt;  token is created (in the service)
+  │
+  ▼
+{ success, message, token, user }  -&gt;  returned from service to route
+  │
+  ▼
+NextResponse.json(result, { status: 200 })
+  │
+  ▼
+Client  -&gt;  receives token and user data
+</code></pre>
+<p>Notice that at each step, communication only happens with the layer right next to it - the route doesn't go directly to the database, the repository doesn't compare passwords directly. Each layer does only its own job.</p>
+<h2>Advantages of This Architecture</h2>
+<ul>
+<li><strong>Separation of Concerns</strong> - each file has exactly one job, one responsibility. There's no trouble finding anything.</li>
+<li><strong>Testability</strong> - when testing <code>services/auth.service.ts</code>, the actual database isn't needed, mocking the repository function lets the service's logic be tested separately.</li>
+<li><strong>Reusability</strong> - the same <code>findUserByEmail()</code> function can be called from multiple places - <code>login</code>, <code>register</code> (duplicate email check), <code>forgot-password</code>.</li>
+<li><strong>Security</strong> - parameterized queries prevent SQL injection, and passwords are never stored in plain text or returned to the client.</li>
+<li><strong>Scalability</strong> - to add a new feature (register, logout, refresh token), just add a new query, repository function, service function, and route - old code doesn't need to break.</li>
+</ul>
+<h2>How to Add a New API Route</h2>
+<p>Following the same pattern, any new feature (for example, <code>register</code>) can be added:</p>
+<ol>
+<li>Add a new SQL constant in <code>queries/auth.sql.ts</code> (like <code>CREATE_USER</code>, shown above)</li>
+<li>Write the function that runs that query in <code>repositories/auth.repository.ts</code> (<code>createUser</code>)</li>
+<li>Write the business logic in <code>services/auth.service.ts</code> - checking if the email already exists, hashing the password, then calling the repository (<code>registerUser</code>)</li>
+<li>Create a new route file called <code>app/api/auth/register/route.ts</code> and only call the service from there</li>
+</ol>
+<p>Following these same four steps every time keeps consistency across the whole backend, and any new developer will understand where to look for what just by looking at the code.</p>
+<h2>Summary Table</h2>
+<p>FileResponsibility<code>lib/db.ts</code>Creates PostgreSQL connection pool<code>types/auth.ts</code>TypeScript type/interface definitions<code>utils/password.ts</code>Hashing and comparing passwords<code>queries/auth.sql.ts</code>Only holds raw SQL queries<code>repositories/auth.repository.ts</code>Executes SQL, returns raw data<code>services/auth.service.ts</code>Business logic, validation, JWT<code>app/api/auth/login/route.ts</code>Handles HTTP request/response</p>
+<p>Following this layered structure keeps the code clean, reusable, and easy to maintain - no matter how big the project gets, everything stays in its own place.</p>
