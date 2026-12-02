@@ -1,49 +1,320 @@
-<p>Your frontend needs 3 pieces of data.</p>
-<p>User name.</p>
-<p>Latest 3 orders.</p>
-<p>Profile picture.</p>
-<p>Should you make 3 API calls to get them?</p>
-<p>This is where the difference between REST and GraphQL becomes interesting.</p>
-<p>With a typical REST API, you might have separate endpoints like:</p>
-<p>/user</p>
-<p>/orders</p>
-<p>/profile-picture</p>
-<p>So the frontend may need multiple requests to collect everything it needs.</p>
-<p>And there is another problem.</p>
-<p>The response from a REST endpoint is usually predefined.</p>
-<p>You might only need the user's name, but the API could return the name, email, phone number, address, date of birth, and other information as well.</p>
-<p>You asked for one thing, but received much more.</p>
-<p>GraphQL takes a different approach.</p>
-<p>Instead of asking the server for a predefined response, the client tells the server exactly what it needs.</p>
-<p>For example:</p>
-<p>User name</p>
-<p>Latest 3 orders</p>
-<p>Profile picture URL</p>
-<p>The GraphQL server can then fetch those fields from different data sources and return them in a single structured response.</p>
-<p>This is one of the biggest reasons GraphQL is attractive for modern applications.</p>
-<p>But there is an important catch.</p>
-<p>GraphQL is not simply &quot;REST but better.&quot;</p>
-<p>Its flexibility comes with additional complexity.</p>
-<p>If clients can send highly flexible queries, they can also send very expensive queries.</p>
-<p>That means the server may need mechanisms for:</p>
-<p>Query depth limiting</p>
-<p>Query complexity analysis</p>
-<p>Rate limiting</p>
-<p>Authorization</p>
-<p>Caching strategies</p>
-<p>Performance monitoring</p>
-<p>So the real question isn't:</p>
-<p>&quot;REST or GraphQL, which one is better?&quot;</p>
-<p>The better question is:</p>
-<p>&quot;What does my application actually need?&quot;</p>
-<p>REST can be a great choice when you want simple, predictable endpoints, straightforward caching, and a clean CRUD architecture.</p>
-<p>GraphQL becomes especially useful when different clients need different shapes of data, when data comes from multiple sources, or when minimizing unnecessary data transfer is important.</p>
-<p>In simple terms:</p>
-<p>REST says,</p>
-<p>&quot;Which resource do you want?&quot;</p>
-<p>GraphQL says,</p>
-<p>&quot;What data do you need, and in what shape?&quot;</p>
-<p>Neither is universally better.</p>
-<p>Good engineering is not about choosing the trendiest technology.</p>
-<p>It's about choosing the right abstraction for the problem you're actually solving.</p>
-<p>#REST #GraphQL #API #WebDevelopment #SoftwareEngineering #BackendDevelopment #FrontendDevelopment</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#160b09" />
+  <title>REST vs GraphQL — Abir</title>
+  <style>
+    :root {
+      --bg: #160b09;
+      --surface: #1d100e;
+      --surface-2: #241411;
+      --text: #f4eee9;
+      --muted: #b9aaa3;
+      --soft: #8e7c75;
+      --accent: #f0785f;
+      --accent-strong: #e93628;
+      --line: rgba(244, 238, 233, .13);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(111, 37, 25, .16), transparent 42rem),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .site-header {
+      width: min(1120px, calc(100% - 40px));
+      margin: 18px auto 0;
+      min-height: 76px;
+      padding: 0 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(20, 13, 12, .78);
+      backdrop-filter: blur(14px);
+    }
+    .brand { font-size: 1.35rem; font-weight: 750; letter-spacing: -.06em; }
+    .brand span { color: var(--accent-strong); }
+    .menu {
+      width: 46px; height: 46px; border: 1px solid var(--line);
+      border-radius: 50%; display: grid; place-items: center;
+      color: var(--text); font-size: 1.25rem;
+    }
+
+    main { width: min(850px, calc(100% - 40px)); margin: 0 auto; }
+    .article-head { padding: clamp(64px, 10vw, 112px) 0 46px; }
+    .back {
+      display: inline-flex; align-items: center; gap: 12px;
+      color: #c9bcb5; font-family: var(--mono); font-size: .95rem;
+      margin-bottom: 52px;
+    }
+    .back:hover { color: var(--accent); }
+    .eyebrow {
+      color: var(--accent); font-family: var(--mono);
+      text-transform: uppercase; letter-spacing: .19em;
+      font-size: .76rem; margin: 0 0 22px;
+    }
+    h1 {
+      margin: 0; max-width: 780px;
+      font-size: clamp(3.1rem, 9vw, 6.3rem);
+      line-height: .98; letter-spacing: -.075em; font-weight: 760;
+    }
+    .dek {
+      max-width: 720px; color: #c7b9b2;
+      font-size: clamp(1.12rem, 2.5vw, 1.45rem);
+      line-height: 1.7; margin: 30px 0 0;
+    }
+    .meta {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px;
+    }
+    .tag {
+      padding: 7px 15px; border: 1px solid rgba(240, 120, 95, .32);
+      border-radius: 999px; color: #d5bdb4; font-size: .88rem;
+      background: rgba(240, 120, 95, .035);
+    }
+
+    .article-body {
+      border-top: 1px solid var(--line);
+      padding: 42px 0 80px;
+    }
+    .article-body p {
+      color: #d0c3bd; font-size: 1.075rem;
+      line-height: 1.95; margin: 0 0 24px;
+    }
+    .article-body p.lead {
+      color: var(--text); font-size: 1.22rem;
+    }
+    .article-body strong { color: var(--text); font-weight: 650; }
+    .section-label {
+      margin: 52px 0 18px; color: var(--accent);
+      font: .76rem var(--mono); letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin: 0 0 20px; font-size: clamp(1.8rem, 5vw, 2.6rem);
+      line-height: 1.15; letter-spacing: -.055em;
+    }
+    .endpoint-list, .feature-list {
+      list-style: none; margin: 24px 0 32px; padding: 0;
+    }
+    .endpoint-list li {
+      font: .98rem var(--mono); color: #f2c0b2;
+      padding: 14px 18px; margin: 8px 0;
+      background: rgba(240, 120, 95, .055);
+      border: 1px solid rgba(240, 120, 95, .16);
+      border-radius: 12px;
+    }
+    .feature-list {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .feature-list li {
+      padding: 15px 17px; border: 1px solid var(--line);
+      border-radius: 12px; background: rgba(255,255,255,.018);
+      color: #d8cbc5; font-size: .96rem;
+    }
+    .feature-list li::before {
+      content: "↗"; color: var(--accent); margin-right: 10px;
+    }
+    .quote {
+      margin: 34px 0; padding: 24px 26px;
+      border-left: 3px solid var(--accent-strong);
+      border-radius: 0 14px 14px 0;
+      background: linear-gradient(90deg, rgba(233, 54, 40, .10), rgba(233, 54, 40, .015));
+    }
+    .quote p { margin: 0; color: var(--text); font-size: 1.2rem; }
+    .quote span {
+      display: block; color: var(--accent); margin-bottom: 8px;
+      font: .72rem var(--mono); letter-spacing: .16em; text-transform: uppercase;
+    }
+    .comparison {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 14px; margin: 28px 0 36px;
+    }
+    .comparison > div {
+      padding: 22px; border: 1px solid var(--line);
+      border-radius: 16px; background: rgba(255,255,255,.02);
+    }
+    .comparison h3 {
+      margin: 0 0 10px; font-size: 1.12rem; letter-spacing: -.03em;
+    }
+    .comparison p { font-size: .96rem; margin: 0; }
+    .comparison .rest h3 { color: #f2b29f; }
+    .comparison .graphql h3 { color: var(--accent); }
+
+    .closing {
+      margin-top: 52px; padding: 30px;
+      border: 1px solid rgba(240, 120, 95, .25);
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(240, 120, 95, .09), rgba(255,255,255,.015));
+    }
+    .closing p { margin-bottom: 0; color: var(--text); }
+    .hashtags {
+      margin-top: 38px; padding-top: 24px;
+      border-top: 1px solid var(--line);
+      color: var(--soft); font: .82rem/2 var(--mono);
+      word-spacing: 5px;
+    }
+    footer {
+      border-top: 1px solid var(--line); padding: 25px 20px 36px;
+      text-align: center; color: var(--soft); font-size: .82rem;
+    }
+    footer span { color: var(--accent); }
+
+    @media (max-width: 600px) {
+      .site-header { width: calc(100% - 24px); min-height: 64px; padding: 0 18px; }
+      main { width: calc(100% - 40px); }
+      .article-head { padding-top: 62px; }
+      .back { margin-bottom: 42px; }
+      .article-body { padding-top: 32px; }
+      .article-body p { font-size: 1rem; }
+      .feature-list, .comparison { grid-template-columns: 1fr; }
+      .closing { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <main id="article">
+    <header class="article-head">
+      <a class="back" href="/blogs">← <span>All blogs</span></a>
+      <p class="eyebrow">Backend engineering / API design</p>
+      <h1>REST vs <span style="color: var(--accent)">GraphQL</span></h1>
+      <p class="dek">
+        Your frontend needs three pieces of data. Do you really need three API calls?
+        Understanding the trade-offs behind REST and GraphQL.
+      </p>
+      <div class="meta" aria-label="Topics">
+        <span class="tag">REST API</span>
+        <span class="tag">GraphQL</span>
+        <span class="tag">Backend</span>
+        <span class="tag">Web Development</span>
+      </div>
+    </header>
+
+    <article class="article-body">
+      <p class="lead">
+        Imagine your frontend needs just three things: the user's name, their latest
+        three orders, and their profile picture.
+      </p>
+      <p><strong>Should you make three separate API calls to get them?</strong></p>
+
+      <p class="section-label">01 / The REST approach</p>
+      <h2>One resource, one endpoint</h2>
+      <p>
+        With a typical REST API, you might have separate endpoints for each resource:
+      </p>
+      <ul class="endpoint-list">
+        <li>GET /user</li>
+        <li>GET /orders</li>
+        <li>GET /profile-picture</li>
+      </ul>
+      <p>
+        So the frontend may need multiple requests to collect everything it needs.
+        And there is another problem: the response from a REST endpoint is usually
+        predefined.
+      </p>
+      <p>
+        You might only need the user's name, but the API could return the name, email,
+        phone number, address, date of birth, and other information as well.
+        <strong>You asked for one thing, but received much more.</strong>
+      </p>
+
+      <p class="section-label">02 / The GraphQL approach</p>
+      <h2>Ask for exactly what you need</h2>
+      <p>
+        GraphQL takes a different approach. Instead of asking the server for a
+        predefined response, the client tells the server exactly which fields it needs.
+      </p>
+      <ul class="endpoint-list">
+        <li>user.name</li>
+        <li>latestOrders(first: 3)</li>
+        <li>user.profilePictureUrl</li>
+      </ul>
+      <p>
+        The GraphQL server can fetch those fields from different data sources and
+        return them in a single structured response. This is one of the biggest
+        reasons GraphQL is attractive for modern applications.
+      </p>
+
+      <div class="comparison">
+        <div class="rest">
+          <h3>REST</h3>
+          <p>Request a resource through a predefined endpoint and response structure.</p>
+        </div>
+        <div class="graphql">
+          <h3>GraphQL</h3>
+          <p>Request the specific fields you need, in the shape your client expects.</p>
+        </div>
+      </div>
+
+      <p class="section-label">03 / The trade-off</p>
+      <h2>Flexibility comes with responsibility</h2>
+      <p>
+        GraphQL is not simply “REST but better.” Its flexibility comes with additional
+        complexity. If clients can send highly flexible queries, they can also send
+        very expensive ones.
+      </p>
+      <p>That means the server may need mechanisms for:</p>
+      <ul class="feature-list">
+        <li>Query depth limiting</li>
+        <li>Query complexity analysis</li>
+        <li>Rate limiting</li>
+        <li>Authorization</li>
+        <li>Caching strategies</li>
+        <li>Performance monitoring</li>
+      </ul>
+
+      <p class="section-label">04 / Choosing the right tool</p>
+      <h2>It depends on your application</h2>
+      <p>
+        REST can be a great choice when you want simple, predictable endpoints,
+        straightforward caching, and a clean CRUD architecture.
+      </p>
+      <p>
+        GraphQL becomes especially useful when different clients need different
+        shapes of data, when data comes from multiple sources, or when minimizing
+        unnecessary data transfer is important.
+      </p>
+
+      <div class="quote">
+        <span>REST asks</span>
+        <p>“Which resource do you want?”</p>
+      </div>
+      <div class="quote">
+        <span>GraphQL asks</span>
+        <p>“What data do you need, and in what shape?”</p>
+      </div>
+
+      <div class="closing">
+        <p>
+          Neither is universally better. Good engineering is not about choosing the
+          trendiest technology. It is about choosing the right abstraction for the
+          problem you are actually solving.
+        </p>
+      </div>
+
+      <div class="hashtags">
+        #REST &nbsp; #GraphQL &nbsp; #API &nbsp; #WebDevelopment
+        &nbsp; #SoftwareEngineering &nbsp; #BackendDevelopment &nbsp; #FrontendDevelopment
+      </div>
+    </article>
+  </main>
+
+ 
+</body>
+</html>
